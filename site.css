@@ -56,6 +56,8 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 .kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 40px;margin-top:clamp(40px,5vw,72px)}.kit dd{font-weight:700;font-size:18px;line-height:1.35;margin-top:4px}
 .mail{display:inline-block;margin:32px 0;font-weight:800;font-size:clamp(21px,5vw,64px);letter-spacing:-.03em;line-height:1.2;color:var(--lime)}
 footer .lead{margin-top:18px}.links{display:flex;flex-wrap:wrap;gap:0 28px;max-width:none}.links a{display:flex;align-items:center;min-height:44px}
+/* keeps the name clear of the trace on short laptop windows */
+@media(min-width:801px){h1{font-size:clamp(64px,min(9.4vw,44.3svh - 226px),136px)}}
 @media(max-width:900px){.path{grid-template-columns:1fr}.path li,.path li:first-child{clip-path:none;padding:16px 20px;border-radius:6px}.three,.two,.cv{grid-template-columns:1fr}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){nav{gap:0 16px;font-size:15px}.trace{width:200%}}
 @media(max-width:600px){nav{gap:0 8px;justify-content:space-between;font-size:14px}nav a:first-child{width:100%}.hero{grid-template-columns:1fr;gap:0}.say{padding-block:20px 0;gap:18px}.hero img{width:min(88%,360px);justify-self:center}h1{font-size:20vw}.trace{inset:auto 0 60px;width:300%;height:26%}.trace path{stroke-width:14}.work,.room{grid-template-columns:1fr!important}.phones{height:225px;gap:10px}.phones img{border-width:4px;border-radius:16px}.kit{grid-template-columns:1fr}}
