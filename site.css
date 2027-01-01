@@ -62,3 +62,37 @@ footer .lead{margin-top:18px}.links{display:flex;flex-wrap:wrap;gap:0 28px;max-w
 @media(max-width:800px){nav{gap:0 16px;font-size:15px}.trace{width:200%}}
 @media(max-width:600px){nav{gap:0 8px;justify-content:space-between;font-size:14px}nav a:first-child{width:100%}.hero{grid-template-columns:1fr;gap:0}.say{padding-block:20px 0;gap:18px}.hero img{width:min(88%,360px);justify-self:center}h1{font-size:20vw}.trace{inset:auto 0 60px;width:300%;height:26%}.trace path{stroke-width:14}.work,.room{grid-template-columns:1fr!important}.phones{height:225px;gap:10px}.phones img{border-width:4px;border-radius:16px}.kit{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* motion: opening effects are CSS only; site.js adds .wait and .go as sections arrive */
+@keyframes rise{from{opacity:0;transform:translate(var(--x,0),var(--y,32px))}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sink{to{translate:0 9%}}
+@media(prefers-reduced-motion:no-preference){
+.trace{animation:sweep 1.9s .25s cubic-bezier(.45,.1,.4,1) both}
+.say>*,.hero img{animation:rise .9s cubic-bezier(.2,.75,.25,1) both}
+.say h1{--y:56px}.say .lead{animation-delay:.18s}.say .row{animation-delay:.32s}
+.hero img{--y:90px;animation-duration:1.1s}
+@supports(animation-timeline:scroll()){.hero img{animation:rise 1.1s cubic-bezier(.2,.75,.25,1) both,sink linear both;animation-timeline:auto,scroll();animation-range:normal,0 100svh}}
+.wait{opacity:0}
+.go{animation:rise .75s var(--d,0s) cubic-bezier(.2,.75,.25,1) both}
+.path li{--x:-36px;--y:0}.reel button{--x:110px;--y:0}.phones img{--y:110px}.award h2{--y:70px}
+}
+@media(max-width:800px){.trace{animation-duration:3s}}
+@media(max-width:600px){.trace{animation-duration:4.2s}.path li{--x:0;--y:24px}}
+@media print{.wait{opacity:1}}
+
+/* 3D cursor, see cursor.js */
+.cur-box{--c:#ff5c8a;position:fixed;inset:0;z-index:99;overflow:hidden;pointer-events:none;visibility:hidden}
+.cur .cur-box{visibility:visible}.cur,.cur *{cursor:none!important}.cur dialog,.cur dialog *{cursor:auto!important}
+.cur-board,.cur-ghost{position:absolute;left:-17px;top:-13px;width:34px;height:26px}
+.cur-board{transform-style:preserve-3d;will-change:transform}
+.cur-board i{position:absolute;background:var(--c);transition:background-color .7s;backface-visibility:hidden}
+.cur-board i:nth-child(-n+2){inset:0;display:grid;place-items:center;border:2px solid #fff;color:#fff;font:800 15px/1 "Schibsted Grotesk",sans-serif;background-image:linear-gradient(135deg,#fff8,#fff0 45%,#0002)}
+.cur-board i:nth-child(1){transform:translateZ(4px)}.cur-board i:nth-child(2){transform:rotateY(180deg) translateZ(4px)}
+.cur-board i:nth-child(n+3){box-shadow:inset 0 0 0 20px #0005}
+.cur-board i:nth-child(3),.cur-board i:nth-child(4){width:8px;height:26px;left:13px;top:0}
+.cur-board i:nth-child(3){transform:rotateY(90deg) translateZ(17px)}.cur-board i:nth-child(4){transform:rotateY(-90deg) translateZ(17px)}
+.cur-board i:nth-child(5),.cur-board i:nth-child(6){width:34px;height:8px;left:0;top:9px}
+.cur-board i:nth-child(5){transform:rotateX(90deg) translateZ(13px)}.cur-board i:nth-child(6){transform:rotateX(-90deg) translateZ(13px)}
+.cur-ghost{background:var(--c);opacity:0;transition:background-color .7s}
+.cur-dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff}
