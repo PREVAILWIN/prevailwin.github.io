@@ -82,17 +82,9 @@ footer .lead{margin-top:18px}.links{display:flex;flex-wrap:wrap;gap:0 28px;max-w
 @media print{.wait{opacity:1}}
 
 /* 3D cursor, see cursor.js */
-.cur-box{--c:#ff5c8a;position:fixed;inset:0;z-index:99;overflow:hidden;pointer-events:none;visibility:hidden}
+.cur-box{--c:#ff3d7f;position:fixed;inset:0;z-index:99;overflow:hidden;pointer-events:none;visibility:hidden}
 .cur .cur-box{visibility:visible}.cur,.cur *{cursor:none!important}.cur dialog,.cur dialog *{cursor:auto!important}
-.cur-board,.cur-ghost{position:absolute;left:-17px;top:-13px;width:34px;height:26px}
-.cur-board{transform-style:preserve-3d;will-change:transform}
-.cur-board i{position:absolute;background:var(--c);transition:background-color .7s;backface-visibility:hidden}
-.cur-board i:nth-child(-n+2){inset:0;display:grid;place-items:center;border:2px solid #fff;color:#fff;font:800 15px/1 "Schibsted Grotesk",sans-serif;background-image:linear-gradient(135deg,#fff8,#fff0 45%,#0002)}
-.cur-board i:nth-child(1){transform:translateZ(4px)}.cur-board i:nth-child(2){transform:rotateY(180deg) translateZ(4px)}
-.cur-board i:nth-child(n+3){box-shadow:inset 0 0 0 20px #0005}
-.cur-board i:nth-child(3),.cur-board i:nth-child(4){width:8px;height:26px;left:13px;top:0}
-.cur-board i:nth-child(3){transform:rotateY(90deg) translateZ(17px)}.cur-board i:nth-child(4){transform:rotateY(-90deg) translateZ(17px)}
-.cur-board i:nth-child(5),.cur-board i:nth-child(6){width:34px;height:8px;left:0;top:9px}
-.cur-board i:nth-child(5){transform:rotateX(90deg) translateZ(13px)}.cur-board i:nth-child(6){transform:rotateX(-90deg) translateZ(13px)}
+.cur-ball,.cur-ghost{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%}
+.cur-ball{will-change:transform}
 .cur-ghost{background:var(--c);opacity:0;transition:background-color .7s}
 .cur-dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff}
